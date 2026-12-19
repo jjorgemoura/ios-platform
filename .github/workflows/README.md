@@ -33,15 +33,19 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  start(["workflow_call<br/>workspace, platforms"])
+  start(["workflow_call<br/>workspace, platforms, build-apps"])
   subgraph L["🐧 Linux · swift:6.4-noble"]
     lint["lint<br/>swift-format · SwiftLint"]
   end
   subgraph M[" macOS · xcode-27"]
     build["build ×4<br/>make build: iOS macOS watchOS visionOS"]
+    apps["build-apps ×N<br/>make build-apps: one per platform"]
     test["test<br/>make test"]
   end
-  start --> lint & build & test
+  start --> lint & build & apps & test
+  apps -.- c1{{"if build-apps"}}
+  classDef cond stroke-dasharray:5 5
+  class apps cond
 ```
 
 ## `release.yml`: release
