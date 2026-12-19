@@ -6,7 +6,7 @@ let package = Package(
     name: "Features",
     platforms: [
         .iOS(.v27),
-        .macOS(.v27),
+        .macOS(.v26),
         .watchOS(.v27),
         .visionOS(.v27),
     ],

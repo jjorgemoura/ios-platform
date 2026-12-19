@@ -23,7 +23,7 @@ says otherwise.
 - Local packages may depend on each other (the "libraries never depend on libraries" rule,
   API-1, is for the public libraries). Keep the graph acyclic: shared code goes down into
   `Core`, platform UI goes up into feature packages.
-- Packages declare the 27 releases (ADR-0004) on iOS, macOS, watchOS and visionOS. Every
+- Packages declare macOS 26, and the 27 releases on iOS, watchOS and visionOS (ADR-0019). Every
   declared platform is built in CI.
 - Swift 6 language mode with complete strict concurrency (CONC-1). Tests use Swift Testing.
 - Platform-specific UI and features go in separate packages (for example per platform or per

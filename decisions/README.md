@@ -13,7 +13,7 @@ Decisions for the iOS platform (the libraries, the apps monorepo and this repo),
 | [0001](0001-separate-repositories.md) | Use separate repositories for platform, each library and the app | accepted |
 | [0002](0002-independent-libraries.md) | Libraries never depend on each other | accepted |
 | [0003](0003-toolchain-xcode-27-swift-6-4.md) | Use Xcode 27 and Swift 6.4, pinned per repository | accepted |
-| [0004](0004-deployment-targets.md) | Libraries target the 26 releases; the app targets the 27 releases | accepted |
+| [0004](0004-deployment-targets.md) | Libraries target the 26 releases; the app targets the 27 releases | superseded by ADR-0019 |
 | [0005](0005-swift-6-strict-concurrency.md) | Use Swift 6 language mode with complete strict concurrency | accepted |
 | [0006](0006-actor-isolation-defaults.md) | Libraries are nonisolated by default; only the app defaults to MainActor | accepted |
 | [0007](0007-formatter-swift-format.md) | Format code with Apple's swift-format | accepted |
@@ -28,3 +28,4 @@ Decisions for the iOS platform (the libraries, the apps monorepo and this repo),
 | [0016](0016-sync-monorepo-with-exclusions.md) | Sync the apps monorepo too, except the files it owns | accepted |
 | [0017](0017-apps-use-tca.md) | Build the apps with the Composable Architecture | accepted |
 | [0018](0018-apps-store-data-with-sqlitedata.md) | Store app data with SQLiteData and sync it through iCloud | accepted |
+| [0019](0019-apps-support-macos-26.md) | The apps target iOS 27 and macOS 26; the libraries stay on the 26 releases | accepted |
