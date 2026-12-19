@@ -12,7 +12,7 @@ Each library declares and builds exactly the platforms it supports.
 
 | ID | Level | Rule |
 | --- | --- | --- |
-| PLAT-1 | MUST | Libraries declare the 26 releases as minimum; the app declares the 27 releases |
+| PLAT-1 | MUST | Libraries declare the 26 releases as minimum; the apps declare iOS 27 and macOS 26 |
 | PLAT-2 | MUST | Each library declares all five platforms (iOS, macOS, watchOS, tvOS, visionOS) at the 26 release, except where the table below says No |
 | PLAT-3 | MUST | Every declared platform builds in CI, one build per platform, and the CI `platforms` input matches `Package.swift` |
 | PLAT-4 | SHOULD | Foundation-only libraries (gpx-swift, fit-swift) also build on Linux in CI |
@@ -44,7 +44,7 @@ None.
 
 ## Rationale
 
-* ADR-0004: Libraries target the 26 releases; the app targets the 27 releases
+* ADR-0019: The apps target iOS 27 and macOS 26; the libraries stay on the 26 releases
 
 ## Last reviewed
 

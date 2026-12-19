@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-19
 decision-makers: Jorge
 ---
@@ -28,8 +28,8 @@ there, and it is needed from 1 January 2027. Which minimum OS versions do the ap
 ## Decision Outcome
 
 Chosen option: "Apps on iOS 27 and macOS 26", because it is the smallest change that lets the app
-run on both devices. The libraries stay on the 26 releases, as in ADR-0004. Once accepted, this
-ADR supersedes ADR-0004.
+run on both devices. The libraries stay on the 26 releases, as in ADR-0004, which this ADR
+supersedes.
 
 ### Consequences
 
@@ -62,7 +62,6 @@ both, and the compiler rejects an unchecked macOS 27 API.
 
 ## More Information
 
-Supersedes ADR-0004 once accepted. On acceptance, set the status of ADR-0004, and update PLAT-1
-and the rationale in `standards/platforms.md`.
+Supersedes ADR-0004. Rule: PLAT-1 in `standards/platforms.md`.
 
 Review when the Mac can run macOS 27, not before late March 2027.
