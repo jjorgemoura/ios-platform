@@ -51,4 +51,5 @@ says otherwise.
 ### Verifying changes
 - Run `make lint` and `make test` before pushing.
 - For changes that touch platform code, run `make build PLATFORM=<platform>` for each platform
-  the package declares.
+  the package declares, and `make build-apps PLATFORM=<platform>` to build the apps as CI does
+  (the `build-apps` input in `ci.yml`, once there is an app).
