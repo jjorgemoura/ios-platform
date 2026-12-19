@@ -28,3 +28,4 @@ Decisions for the iOS platform (the libraries, the apps monorepo and this repo),
 | [0016](0016-sync-monorepo-with-exclusions.md) | Sync the apps monorepo too, except the files it owns | accepted |
 | [0017](0017-apps-use-tca.md) | Build the apps with the Composable Architecture | accepted |
 | [0018](0018-apps-store-data-with-sqlitedata.md) | Store app data with SQLiteData and sync it through iCloud | accepted |
+| [0019](0019-apps-support-macos-26.md) | The apps target iOS 27 and macOS 26; the libraries stay on the 26 releases | proposed |
