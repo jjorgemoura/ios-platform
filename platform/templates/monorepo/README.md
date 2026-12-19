@@ -20,6 +20,7 @@ Open `__MODULE__.xcworkspace` (`make demo`) to work on everything.
 make lint                      # swift-format and SwiftLint over every package
 make test                      # swift test in every package
 make build PLATFORM=watchOS    # build every package for one platform
+make build-apps PLATFORM=macOS # build every app for one platform, as CI does
 make format                    # apply swift-format
 ```
 
