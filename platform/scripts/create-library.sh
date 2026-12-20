@@ -198,7 +198,9 @@ fi
 
 # 5. GitHub. Public: libraries are open source (ADR-0001).
 log "creating $FULL"
-gh repo create "$FULL" --public --source "$DEST" --remote origin --push --description "$DESCRIPTION"
+gh repo create "$FULL" --public --description "$DESCRIPTION"
+git -C "$DEST" remote add origin "$(github_url "$FULL")"
+git -C "$DEST" push --quiet --set-upstream origin main
 
 log "applying settings"
 gh repo edit "$FULL" \
