@@ -42,11 +42,11 @@ To try the template without touching GitHub:
 
 ```
 platform/scripts/create-library.sh --local /tmp/try try-lib TryLib "A test."
-cd /tmp/try && make lint && make test
+cd /tmp/try && make check
 ```
 
-Check the template after changing it: scaffold with `--local`, then run `make lint`,
-`make test`, `make docs` and build every platform and the demo (see `standards/ci.md`).
+Check the template after changing it: scaffold with `--local`, then run `make check`,
+`make docs` and build the demo (see `standards/ci.md`).
 
 ## Create the monorepo
 

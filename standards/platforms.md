@@ -40,7 +40,8 @@ gpx-swift is the reference implementation; the other libraries are scaffolded. R
 
 ## Exceptions
 
-None.
+* `ultra-tools` (PLAT-3): CI runs the tests on macOS and builds the apps for iOS only, to limit
+  paid minutes (CI-5). `make check` builds the apps for iOS and macOS locally (CI-7).
 
 ## Rationale
 
@@ -48,4 +49,4 @@ None.
 
 ## Last reviewed
 
-2026-11-08
+2026-12-20

@@ -1,9 +1,7 @@
 name: CI
 
-# CI-5: only pull requests to main, to limit paid macOS minutes.
+# CI-5: started by hand with `make ci`, to limit paid macOS minutes.
 on:
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:

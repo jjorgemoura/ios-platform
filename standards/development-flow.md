@@ -49,6 +49,8 @@ blocking links. The PR closes the ticket (`Closes #N`).
 | **5 · Release** | Merged PRs | Libraries: tag and GitHub Release. Apps: TestFlight build, reviewed privacy manifest, release notes | `create-release`, `wizard` |
 | **6 · Operate and learn** (apps) | Shipped version | Crash and metrics review, retro, new issues for Shape | `triage`, `retro`, `improve-codebase-architecture` |
 
+In `ultra-tools`, `make check` stands in for green CI (CI-5, CI-7).
+
 Not every change needs every phase. A bug skips Design and plan. A `chore`, `docs`, `ci` or sync
 PR may start at Build with no issue.
 
@@ -91,4 +93,4 @@ works differently records it in its `AGENTS.md` (as `ultra-tools` does for other
 
 ## Last reviewed
 
-2026-11-22
+2026-12-20

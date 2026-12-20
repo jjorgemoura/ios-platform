@@ -23,8 +23,7 @@ says otherwise.
 - Local packages may depend on each other (the "libraries never depend on libraries" rule,
   API-1, is for the public libraries). Keep the graph acyclic: shared code goes down into
   `Core`, platform UI goes up into feature packages.
-- Packages declare macOS 26, and the 27 releases on iOS, watchOS and visionOS (ADR-0019). Every
-  declared platform is built in CI.
+- Packages declare macOS 26, and the 27 releases on iOS, watchOS and visionOS (ADR-0019).
 - Swift 6 language mode with complete strict concurrency (CONC-1). Tests use Swift Testing.
 - Platform-specific UI and features go in separate packages (for example per platform or per
   paid feature), so an app target links only what it ships.
@@ -45,11 +44,13 @@ says otherwise.
 - SwiftLint caches results locally, so a stale cache can hide violations that CI finds.
   `make lint` skips the cache. For Xcode, run `rm -rf ~/Library/Caches/SwiftLint`.
 - CI logic is not in this repo. `.github/workflows/ci.yml` is a thin caller of the reusable
-  workflow in `__OWNER__/ios-platform`, pinned to a tag. Change CI there. It runs only on pull
-  requests to `main` (CI-5).
+  workflow in `__OWNER__/ios-platform`, pinned to a tag. Change CI there. It never starts by
+  itself: run `make ci` on a pushed branch (CI-5).
 
 ### Verifying changes
-- Run `make lint` and `make test` before pushing.
-- For changes that touch platform code, run `make build PLATFORM=<platform>` for each platform
-  the package declares, and `make build-apps PLATFORM=<platform>` to build the apps as CI does
-  (the `build-apps` input in `ci.yml`, once there is an app).
+- Run `make check` before pushing: lint, tests, and the apps on iOS and macOS.
+- CI costs paid minutes and runs only lint, tests and the iOS apps (the `build-apps` input in
+  `ci.yml`, once there is an app). Run `make ci` for a risky PR and before a release, not on
+  every push.
+- For changes that touch platform code no app uses yet, run `make build PLATFORM=<platform>` for
+  each platform the package declares. Nothing else builds it.

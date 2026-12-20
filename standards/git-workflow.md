@@ -31,8 +31,8 @@ All repositories.
 ## Exceptions
 
 * `ultra-tools` (GIT-1, GIT-2): private, and GitHub's free plan has no rulesets or branch
-  protection for private repositories. Changes still go through PRs by convention, and CI runs
-  on every PR to `main` (CI-5).
+  protection for private repositories. Changes still go through PRs by convention, and
+  `make check` passes before each push (CI-7). CI is started by hand (CI-5).
 * Repository admins may bypass the `Main` ruleset in an emergency. A bypass also skips the
   required checks.
 
@@ -42,4 +42,4 @@ All repositories.
 
 ## Last reviewed
 
-2026-10-23
+2026-12-20

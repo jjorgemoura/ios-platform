@@ -1,7 +1,8 @@
 name: CI monorepo (reusable)
 
-# Called by the private monorepo (CI-1). Lints, tests and builds every package under Packages/, and
-# with `build-apps: true` also builds every app under Apps/, without signing.
+# Called by the private monorepo (CI-1). Lints and tests every package under Packages/, and with
+# `build-apps: true` also builds every app under Apps/, without signing. Kept small because macOS
+# minutes are paid there (CI-5); `make check` covers the rest locally.
 #
 #   jobs:
 #     ci:
@@ -9,8 +10,8 @@ name: CI monorepo (reusable)
 #       with:
 #         workspace: UltraTools.xcworkspace
 #
-# The repo must provide: a Makefile with `test` and `build` targets (`make build PLATFORM=...`),
-# `build-apps` (`make build-apps PLATFORM=...`) when the input is on, `.xcode-version`, `.swiftlint.yml` and the workspace.
+# The repo must provide: a Makefile with a `test` target, and `build-apps` (`make build-apps PLATFORM=...`)
+# when the input is on, `.xcode-version`, `.swiftlint.yml` and the workspace.
 
 on:
   workflow_call:
@@ -20,11 +21,11 @@ on:
         type: string
         required: true
       platforms:
-        description: JSON array of platforms to build. Must match the platforms declared in every Package.swift.
+        description: JSON array of platforms to build the apps for, when `build-apps` is on.
         type: string
-        default: '["iOS", "macOS", "watchOS", "visionOS"]'
+        default: '["iOS"]'
       build-apps:
-        description: Build the apps for every platform too, through `make build-apps`.
+        description: Build the apps too, for each entry in `platforms`, through `make build-apps`.
         type: boolean
         default: false
       swiftlint-version:
@@ -60,27 +61,6 @@ jobs:
           echo "$RUNNER_TEMP/swiftlint" >> "$GITHUB_PATH"
       - name: SwiftLint
         run: swiftlint --strict Packages Apps
-
-  # One build per platform; each builds every package. Tests run once on macOS below.
-  build:
-    name: build (${{ matrix.platform }})
-    runs-on: ${{ inputs.runner }}
-    strategy:
-      fail-fast: false
-      matrix:
-        platform: ${{ fromJSON(inputs.platforms) }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: jjorgemoura/ios-platform/.github/actions/select-xcode@v1
-      - name: Build packages for ${{ matrix.platform }}
-        env:
-          PLATFORM: ${{ matrix.platform }}
-        run: |
-          case "$PLATFORM" in
-            iOS | macOS | watchOS | tvOS | visionOS) ;;
-            *) echo "::error::Unknown platform '$PLATFORM'"; exit 1 ;;
-          esac
-          make build PLATFORM="$PLATFORM"
 
   build-apps:
     if: inputs.build-apps

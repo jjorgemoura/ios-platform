@@ -14,10 +14,11 @@ GitHub Actions workflows in `platform` and in every repository.
 | --- | --- | --- |
 | CI-1 | MUST | Library repos call the reusable workflows in `platform`; they hold no CI logic of their own |
 | CI-2 | MUST | Reusable workflows are referenced by tag or commit SHA, not `main` |
-| CI-3 | MUST | CI jobs: `lint`, `test`, `build` (one per platform), `demo`, `docs`. The apps monorepo has `lint`, `test`, `build` and, with the `build-apps` input, `build-apps` (one per platform). A release is a manual `workflow_dispatch` on `main` that runs CI first, then computes the next SemVer tag and creates the GitHub Release |
+| CI-3 | MUST | CI jobs: `lint`, `test`, `build` (one per platform), `demo`, `docs`. The apps monorepo has `lint`, `test` and, with the `build-apps` input, `build-apps` (iOS only). A release is a manual `workflow_dispatch` on `main` that runs CI first, then computes the next SemVer tag and creates the GitHub Release |
 | CI-4 | MUST | Actions owned by GitHub (`actions/*`) may be referenced by major tag; any other third-party action is pinned to a commit SHA |
-| CI-5 | SHOULD | The private apps monorepo calls `ci-monorepo.yml` and runs CI only on PRs to `main` to limit paid macOS minutes |
+| CI-5 | SHOULD | The private apps monorepo calls `ci-monorepo.yml` and starts CI only by hand (`make ci`), for risky PRs and before a release, to limit paid macOS minutes |
 | CI-6 | SHOULD | Dependabot updates GitHub Actions and SwiftPM dependencies |
+| CI-7 | SHOULD | `make check` passes locally before a push: lint, tests, and a build for every platform (in the monorepo, the apps on iOS and macOS) |
 
 ## Usage
 
@@ -71,6 +72,7 @@ same step.
 | CI-4 | Review; Dependabot updates tags and pinned SHAs | `.github/workflows/` |
 | CI-5 | Workflow triggers | app repo `ci.yml` |
 | CI-6 | `dependabot.yml` | repo template |
+| CI-7 | Review | `Makefile` in `platform/templates` |
 
 ## Exceptions
 
@@ -82,4 +84,4 @@ None.
 
 ## Last reviewed
 
-2026-11-22
+2026-12-20
