@@ -6,11 +6,26 @@ PACKAGES  := $(patsubst %/Package.swift,%,$(sort $(wildcard Packages/*/Package.s
 SOURCES   := $(wildcard $(foreach p,$(PACKAGES),$(p)/Package.swift $(p)/Sources $(p)/Tests)) Apps
 APPS      := $(sort $(wildcard Apps/*/*.xcodeproj))
 PLATFORM  ?= iOS
+# The platforms `make check` builds the apps for.
+APP_PLATFORMS ?= iOS macOS
 # Xcode asks a person to trust each macro, which a command line can't do.
 XCFLAGS   := -skipMacroValidation -quiet
 
 .DEFAULT_GOAL := lint
-.PHONY: format lint lint-xcode analyse test build build-apps demo
+.PHONY: check ci format lint lint-xcode analyse test build build-apps demo
+
+# Run before pushing: CI does not start by itself (CI-5).
+check: lint test
+	@for p in $(APP_PLATFORMS); do $(MAKE) --no-print-directory build-apps PLATFORM=$$p || exit 1; done
+
+# Start CI on the current branch. It costs paid minutes and tests what is on GitHub, so push first.
+ci:
+	@branch=$$(git branch --show-current); \
+	remote=$$(git ls-remote origin "refs/heads/$$branch" | cut -f1); \
+	if [ "$$remote" != "$$(git rev-parse HEAD)" ]; then \
+		echo "error: push $$branch first, CI tests the commit on GitHub"; exit 1; \
+	fi; \
+	gh workflow run ci.yml --ref "$$branch"
 
 format:
 	swift format --in-place --recursive $(SOURCES)
