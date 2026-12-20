@@ -180,7 +180,7 @@ Next:
   git commit -m "chore: scaffold $NAME from ios-platform@$PLATFORM_SHA"
   git push
 Then, in the ios-platform clone: commit registry/repos.yml (the repo is now active).
-Optional repo settings (or use the GitHub UI): squash-only merges, delete branch on merge,
+Optional repo settings (or use the GitHub UI): no rebase merges, delete branch on merge,
 Discussions on, topics.
 EOF
   exit 0
@@ -203,7 +203,7 @@ gh repo create "$FULL" --public --source "$DEST" --remote origin --push --descri
 log "applying settings"
 gh repo edit "$FULL" \
   --enable-squash-merge \
-  --enable-merge-commit=false \
+  --enable-merge-commit \
   --enable-rebase-merge=false \
   --delete-branch-on-merge \
   --enable-wiki=false \

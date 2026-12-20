@@ -81,6 +81,7 @@ None.
 ## Rationale
 
 * ADR-0001: Use separate repositories for platform, each library and the app
+* ADR-0020: Check the apps monorepo locally and start its CI by hand
 
 ## Last reviewed
 

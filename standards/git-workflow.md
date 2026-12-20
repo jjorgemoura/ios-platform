@@ -15,7 +15,7 @@ All repositories.
 | GIT-1 | MUST | `main` is protected; changes land through pull requests |
 | GIT-2 | MUST | PRs merge only with green CI |
 | GIT-3 | SHOULD | Commit messages and PR titles follow Conventional Commits |
-| GIT-4 | SHOULD | PRs are squash-merged |
+| GIT-4 | SHOULD | PRs land as merge commits, which keep their atomic commits; squash a PR whose separate commits are not worth keeping |
 | GIT-5 | SHOULD | Branch names follow `type/short-description` (e.g. `feat/elevation-fill`) |
 
 ## Enforcement
@@ -38,7 +38,8 @@ All repositories.
 
 ## Rationale
 
-* No ADR: these rules follow common GitHub practice. Write one if a rule is contested.
+* ADR-0020: Check the apps monorepo locally and start its CI by hand (the `ultra-tools` exception)
+* No ADR for the rest: these rules follow common GitHub practice. Write one if a rule is contested.
 
 ## Last reviewed
 
