@@ -46,6 +46,7 @@ gpx-swift is the reference implementation; the other libraries are scaffolded. R
 ## Rationale
 
 * ADR-0019: The apps target iOS 27 and macOS 26; the libraries stay on the 26 releases
+* ADR-0020: Check the apps monorepo locally and start its CI by hand
 
 ## Last reviewed
 
