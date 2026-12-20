@@ -133,7 +133,7 @@ sync_repo_in() {
   local name="$1" full="$2" dir="$3"
 
   log "$name" "cloning $full"
-  gh repo clone "$full" "$dir" -- --quiet --depth 1
+  clone_as_owner "$full" "$dir"
   git -C "$dir" checkout --quiet -B "$BRANCH"
   use_platform_identity "$dir"
   use_gh_credentials "$dir"
@@ -173,14 +173,6 @@ Review the diff. The managed block in \`AGENTS.md\` is replaced; the rest of tha
   fi
 }
 
-sync_repo() {
-  local name="$1" dir rc=0
-  dir="$(mktemp -d)"
-  sync_repo_in "$name" "$OWNER/$name" "$dir" || rc=$?
-  rm -rf "$dir"
-  return $rc
-}
-
 # --- local mode ------------------------------------------------------------
 
 if [[ -n "$LOCAL_DIR" ]]; then
@@ -212,7 +204,14 @@ fi
 
 FAILED=()
 for repo in "${REPOS[@]}"; do
-  if ! sync_repo "$repo"; then
+  dir="$(mktemp -d)"
+  # Not `if sync_repo_in` or `||`: bash ignores `set -e` there, so a failed push would go unnoticed.
+  set +e
+  (set -e; sync_repo_in "$repo" "$OWNER/$repo" "$dir")
+  rc=$?
+  set -e
+  rm -rf "$dir"
+  if [[ $rc -ne 0 ]]; then
     log "$repo" "FAILED"
     FAILED+=("$repo")
   fi
