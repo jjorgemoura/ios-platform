@@ -16,9 +16,9 @@ flowchart LR
     tl["test-linux<br/>swift test"]
   end
   subgraph M[" macOS · xcode-27"]
-    build["build ×5<br/>iOS macOS watchOS tvOS visionOS"]
+    build["build<br/>iOS macOS watchOS tvOS visionOS"]
     test["test<br/>swift test + coverage"]
-    demo["demo ×2<br/>iOS Simulator · macOS"]
+    demo["demo<br/>iOS Simulator · macOS"]
     docs["docs<br/>make docs"]
   end
   start --> lint & tl & build & test & demo & docs

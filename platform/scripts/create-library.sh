@@ -243,13 +243,8 @@ if $PROTECT; then
           { "context": "ci / lint", "integration_id": 15368 },
           { "context": "ci / test", "integration_id": 15368 },
           { "context": "ci / test-linux", "integration_id": 15368 },
-          { "context": "ci / build (iOS)", "integration_id": 15368 },
-          { "context": "ci / build (macOS)", "integration_id": 15368 },
-          { "context": "ci / build (watchOS)", "integration_id": 15368 },
-          { "context": "ci / build (tvOS)", "integration_id": 15368 },
-          { "context": "ci / build (visionOS)", "integration_id": 15368 },
-          { "context": "ci / demo (iOS Simulator)", "integration_id": 15368 },
-          { "context": "ci / demo (macOS)", "integration_id": 15368 },
+          { "context": "ci / build", "integration_id": 15368 },
+          { "context": "ci / demo", "integration_id": 15368 },
           { "context": "pr-title / check", "integration_id": 15368 } ] } }
   ]
 }

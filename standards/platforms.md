@@ -14,7 +14,7 @@ Each library declares and builds exactly the platforms it supports.
 | --- | --- | --- |
 | PLAT-1 | MUST | Libraries declare the 26 releases as minimum; the apps declare iOS 27 and macOS 26 |
 | PLAT-2 | MUST | Each library declares all five platforms (iOS, macOS, watchOS, tvOS, visionOS) at the 26 release, except where the table below says No |
-| PLAT-3 | MUST | Every declared platform builds in CI, one build per platform, and the CI `platforms` input matches `Package.swift` |
+| PLAT-3 | MUST | Every declared platform builds in CI, and the CI `platforms` input matches `Package.swift` |
 | PLAT-4 | SHOULD | Foundation-only libraries (gpx-swift, fit-swift) also build on Linux in CI |
 | PLAT-5 | SHOULD | A library that cannot support a platform opts out in the table below and lists it under Exceptions |
 
@@ -34,7 +34,7 @@ gpx-swift is the reference implementation; the other libraries are scaffolded. R
 | --- | --- | --- |
 | PLAT-1 | Review | `Package.swift` |
 | PLAT-2 | Review against table | `Package.swift` |
-| PLAT-3 | `build` matrix over the `platforms` input | reusable `ci.yml` |
+| PLAT-3 | `build` job, which loops over the `platforms` input | reusable `ci.yml` |
 | PLAT-4 | Linux build job | reusable `ci.yml` |
 | PLAT-5 | Opt-outs recorded in this table | review |
 
@@ -50,4 +50,4 @@ gpx-swift is the reference implementation; the other libraries are scaffolded. R
 
 ## Last reviewed
 
-2026-12-20
+2026-12-24
