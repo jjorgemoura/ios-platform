@@ -14,7 +14,7 @@ GitHub Actions workflows in `platform` and in every repository.
 | --- | --- | --- |
 | CI-1 | MUST | Library repos call the reusable workflows in `platform`; they hold no CI logic of their own |
 | CI-2 | MUST | Reusable workflows are referenced by tag or commit SHA, not `main` |
-| CI-3 | MUST | CI jobs: `lint`, `test`, `build` (one per platform), `demo`, `docs`. The apps monorepo has `lint`, `test` and, with the `build-apps` input, `build-apps` (iOS only). A release is a manual `workflow_dispatch` on `main` that runs CI first, then computes the next SemVer tag and creates the GitHub Release |
+| CI-3 | MUST | CI jobs: `lint`, `test`, `build` (every platform in one job), `demo` (iOS Simulator and macOS in one job), `docs`. The apps monorepo has `lint`, `test` and, with the `build-apps` input, `build-apps` (iOS only). A release is a manual `workflow_dispatch` on `main` that runs CI first, then computes the next SemVer tag and creates the GitHub Release |
 | CI-4 | MUST | Actions owned by GitHub (`actions/*`) may be referenced by major tag; any other third-party action is pinned to a commit SHA |
 | CI-5 | SHOULD | The private apps monorepo calls `ci-monorepo.yml` and starts CI only by hand (`make ci`), for risky PRs and before a release, to limit paid macOS minutes |
 | CI-6 | SHOULD | Dependabot updates GitHub Actions and SwiftPM dependencies |
@@ -43,13 +43,8 @@ name from the reusable workflow.
 | `ci / lint` | Yes | |
 | `ci / test` | Yes | macOS tests |
 | `ci / test-linux` | Yes | Skipped when `linux` is false; GitHub counts a skipped check as passing |
-| `ci / build (iOS)` | Yes | One build check per platform in the `platforms` input |
-| `ci / build (macOS)` | Yes | |
-| `ci / build (watchOS)` | Yes | |
-| `ci / build (tvOS)` | Yes | |
-| `ci / build (visionOS)` | Yes | |
-| `ci / demo (iOS Simulator)` | Yes | Skipped when `demo` is false |
-| `ci / demo (macOS)` | Yes | Skipped when `demo` is false |
+| `ci / build` | Yes | Every platform in the `platforms` input |
+| `ci / demo` | Yes | iOS Simulator and macOS. Skipped when `demo` is false |
 | `ci / docs` | No | Skipped on PRs; runs on `main` and before a release |
 | `pr-title / check` | Yes | Separate `PR title` workflow (GIT-3), synced from `platform/templates/sync` |
 | `pr-title / issue` | No | Same workflow: the description references an issue (FLOW-5). Advisory for now: it reports on every PR but does not block the merge |
@@ -85,4 +80,4 @@ None.
 
 ## Last reviewed
 
-2026-12-20
+2026-12-24

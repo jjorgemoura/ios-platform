@@ -99,28 +99,38 @@ jobs:
       - uses: actions/checkout@v7
       - run: swift test -Xswiftc -warnings-as-errors
 
-  # One build per declared platform (PLAT-3). Tests run once on macOS below.
+  # Every declared platform (PLAT-3) in one job: GitHub's hosted macOS runners are scarce,
+  # so a PR asks for three (`build`, `test` and `demo`) instead of eight.
+  # A failed build does not stop the ones after it.
   build:
-    name: build (${{ matrix.platform }})
     runs-on: ${{ inputs.runner }}
-    strategy:
-      fail-fast: false
-      matrix:
-        platform: ${{ fromJSON(inputs.platforms) }}
     steps:
       - uses: actions/checkout@v7
       - uses: jjorgemoura/ios-platform/.github/actions/select-xcode@v1
-      - name: Build ${{ inputs.module }} for ${{ matrix.platform }}
+      - name: Build ${{ inputs.module }} for every platform
         env:
           MODULE: ${{ inputs.module }}
-          PLATFORM: ${{ matrix.platform }}
+          PLATFORMS: ${{ join(fromJSON(inputs.platforms), ' ') }}
         run: |
-          case "$PLATFORM" in
-            iOS | macOS | watchOS | tvOS | visionOS) ;;
-            *) echo "::error::Unknown platform '$PLATFORM'"; exit 1 ;;
-          esac
-          xcodebuild build -scheme "$MODULE" \
-            -destination "generic/platform=$PLATFORM" -quiet
+          [ -n "$PLATFORMS" ] || { echo "::error::The platforms input is empty."; exit 1; }
+          failed=""
+          for platform in $PLATFORMS; do
+            case "$platform" in
+              iOS | macOS | watchOS | tvOS | visionOS) ;;
+              *) echo "::error::Unknown platform '$platform'"; failed="$failed $platform"; continue ;;
+            esac
+            echo "::group::$platform"
+            result=passed
+            xcodebuild build -scheme "$MODULE" \
+              -destination "generic/platform=$platform" -quiet || result=failed
+            echo "::endgroup::"
+            echo "$platform: $result"
+            if [ "$result" = failed ]; then
+              echo "::error::$MODULE does not build for $platform."
+              failed="$failed $platform"
+            fi
+          done
+          [ -z "$failed" ] || { echo "Failed:$failed"; exit 1; }
 
   test:
     runs-on: ${{ inputs.runner }}
@@ -151,30 +161,31 @@ jobs:
           # TEST-6: SHOULD reach 85%. A warning, not a failure.
           awk -v p="$(cat "$RUNNER_TEMP/coverage")" 'BEGIN { if (p < 85) printf "::warning::Line coverage %s%% is below 85%% (TEST-6).\n", p }'
 
+  # Both demo builds in one job, for the same reason as `build`.
   demo:
     if: inputs.demo
-    name: demo (${{ matrix.name }})
     runs-on: ${{ inputs.runner }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: iOS Simulator
-            destination: generic/platform=iOS Simulator
-          - name: macOS
-            destination: platform=macOS
     steps:
       - uses: actions/checkout@v7
-      - uses: jjorgemoura/ios-platform/.github/actions/select-xcode@v1
+      - id: xcode
+        uses: jjorgemoura/ios-platform/.github/actions/select-xcode@v1
       # Build through the workspace: the demo project only finds the package there.
-      - name: Build demo app
+      - name: Build demo app (iOS Simulator)
         env:
           WORKSPACE: ${{ inputs.demo-workspace || format('{0}.xcworkspace', inputs.module) }}
           SCHEME: ${{ inputs.demo-scheme }}
-          DESTINATION: ${{ matrix.destination }}
         run: |
           xcodebuild build -workspace "$WORKSPACE" -scheme "$SCHEME" \
-            -destination "$DESTINATION" CODE_SIGNING_ALLOWED=NO -quiet
+            -destination "generic/platform=iOS Simulator" CODE_SIGNING_ALLOWED=NO -quiet
+      # Runs even if the iOS Simulator build failed, so one run reports both.
+      - name: Build demo app (macOS)
+        if: ${{ !cancelled() && steps.xcode.outcome == 'success' }}
+        env:
+          WORKSPACE: ${{ inputs.demo-workspace || format('{0}.xcworkspace', inputs.module) }}
+          SCHEME: ${{ inputs.demo-scheme }}
+        run: |
+          xcodebuild build -workspace "$WORKSPACE" -scheme "$SCHEME" \
+            -destination "platform=macOS" CODE_SIGNING_ALLOWED=NO -quiet
 
   # Skipped on PRs. Runs on pushes to main and on release, so a broken DocC
   # build stops a release.
