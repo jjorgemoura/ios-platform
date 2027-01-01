@@ -32,7 +32,7 @@ format:
 
 lint:
 	swift format lint --strict --recursive $(SOURCES)
-	swiftlint --strict --no-cache $(SOURCES)
+	swiftlint --strict --no-cache --quiet $(SOURCES)
 
 lint-xcode:
 	@if command -v swiftlint >/dev/null; then \
